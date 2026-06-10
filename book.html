@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+
+  <title>Book a Chair — Southpaw Barber Club</title>
+  <meta name="description" content="Pick your barber, service and time. Booking takes under a minute at Southpaw Barber Club.">
+  <link rel="canonical" href="https://southpawbarber.club/book.html">
+  <meta name="theme-color" content="#0b0b0c">
+  <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; img-src 'self' data:; media-src 'self'; font-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'">
+
+  <link rel="preload" href="fonts/oswald.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/base.css?v=1">
+  <link rel="stylesheet" href="css/design.css?v=3">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" data-header>
+    <nav class="nav" aria-label="Primary">
+      <a class="nav__brand" href="index.html">South<b>paw</b></a>
+      <button class="nav__toggle" data-nav-toggle aria-expanded="false" aria-controls="nav-menu" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav__menu" id="nav-menu" data-nav-menu>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="barbers.html">Barbers</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a class="nav-cta" href="book.html" aria-current="page">Book a Chair</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <section class="hero hero--short">
+      <div class="hero-bg graded"><img src="img/hero-chair.jpg" alt="Client reclined for a beard trim at Southpaw" fetchpriority="high"></div>
+      <div class="container">
+        <p class="eyebrow">Under a minute, no account</p>
+        <h1 class="display">Book a chair</h1>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+
+        <div id="book-done" class="book-confirm" hidden>
+          <p class="eyebrow">You're in</p>
+          <div class="code" id="done-code">SP-0000</div>
+          <p id="done-line"></p>
+          <p style="margin-top: 1rem">Quote the code when you arrive. Need to change it? Call <b style="color: var(--ink)">(555) 014-7782</b>.</p>
+          <a class="btn btn--ghost" href="index.html" style="margin-top: 1.6rem">Back to the club</a>
+        </div>
+
+        <div id="book-flow" class="book-grid">
+          <div>
+            <div class="book-step reveal">
+              <div class="bs-title"><span class="bs-num">01</span><h2>Pick your barber</h2></div>
+              <div class="choice-grid" id="pick-barber"></div>
+            </div>
+            <div class="book-step reveal">
+              <div class="bs-title"><span class="bs-num">02</span><h2>Pick the service</h2></div>
+              <div class="choice-grid" id="pick-service"></div>
+            </div>
+            <div class="book-step reveal">
+              <div class="bs-title"><span class="bs-num">03</span><h2>Pick a day</h2></div>
+              <div class="day-strip" id="pick-day"></div>
+              <p class="lede" style="font-size: .85rem; margin-top: .8rem">Closed Sunday &amp; Monday. Walk-ins always welcome Tue–Sat.</p>
+            </div>
+            <div class="book-step reveal">
+              <div class="bs-title"><span class="bs-num">04</span><h2>Pick a time</h2></div>
+              <div class="slot-grid" id="pick-slot"></div>
+            </div>
+            <div class="book-step reveal">
+              <div class="bs-title"><span class="bs-num">05</span><h2>Your details</h2></div>
+              <div class="book-form">
+                <div class="field">
+                  <label for="bk-name">Name</label>
+                  <input id="bk-name" type="text" autocomplete="name" placeholder="Your name">
+                  <p class="err">Need a name — two characters minimum.</p>
+                </div>
+                <div class="field">
+                  <label for="bk-phone">Phone</label>
+                  <input id="bk-phone" type="tel" autocomplete="tel" placeholder="(555) 000-0000">
+                  <p class="err">Need a phone number we can text.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="book-summary reveal img-block" aria-label="Booking summary">
+            <h2>The slip</h2>
+            <div class="sum-row"><span class="k">Barber</span><span class="v" id="sum-barber">—</span></div>
+            <div class="sum-row"><span class="k">Service</span><span class="v" id="sum-service">—</span></div>
+            <div class="sum-row"><span class="k">Day</span><span class="v" id="sum-day">—</span></div>
+            <div class="sum-row"><span class="k">Time</span><span class="v" id="sum-slot">—</span></div>
+            <div class="sum-total"><span>Total</span><span class="v" id="sum-price">$0</span></div>
+            <p class="lede" id="bk-note" style="display: none; font-size: .85rem; margin-top: 1rem; color: var(--accent)"></p>
+            <button class="btn btn--solid" id="bk-go" type="button" style="width: 100%; justify-content: center; margin-top: 1.4rem">Lock it in <span class="arr">→</span></button>
+          </aside>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <span class="foot-mark" aria-hidden="true">Southpaw</span>
+    <div class="container foot-grid">
+      <p>&copy; <span data-year></span> Southpaw Barber Club · 412 Hargrove Ave · (555) 014-7782</p>
+      <nav aria-label="Footer">
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="js/nav.js?v=1" defer></script>
+  <script src="js/reveal.js?v=1" defer></script>
+  <script src="js/main.js?v=2" defer></script>
+  <script src="js/book.js?v=1" defer></script>
+</body>
+</html>
